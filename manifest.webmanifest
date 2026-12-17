@@ -1,0 +1,10 @@
+{
+  "name": "منصة التفوق الذكية",
+  "short_name": "التفوق",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfafa",
+  "theme_color": "#73a89a",
+  "dir": "rtl",
+  "lang": "ar"
+}
