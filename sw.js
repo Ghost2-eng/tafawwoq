@@ -1,4 +1,4 @@
-const BUILD_ID = '1797521596728';
+const BUILD_ID = '1797521613390';
 const CACHE = 'tafawoq-v' + BUILD_ID;
 const ASSETS = ['./', './index.html', './main.js', './main.css', './manifest.webmanifest', './404.html'];
 self.addEventListener('install', (event) => { event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
@@ -8,11 +8,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   const url = new URL(req.url);
   if (url.pathname.includes('/content/')) {
-    event.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); return res; }).catch(() => caches.match(req)));
+    event.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); return res; }).catch(() => caches.match(req)));
     return;
   }
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); return res; }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html'))));
+    event.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); return res; }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html'))));
     return;
   }
   event.respondWith(caches.match(req).then((hit) => {
