@@ -1,4 +1,4 @@
-const BUILD_ID = '1797523416511';
+const BUILD_ID = '1797523532857';
 const CACHE = 'tafawoq-v' + BUILD_ID;
 const ASSETS = ['./', './index.html', './main.js', './main.css', './manifest.webmanifest', './404.html'];
 self.addEventListener('install', (event) => { event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
